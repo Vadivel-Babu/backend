@@ -1,14 +1,23 @@
-name: Laravel Tests
+name: blogapi Laravel Tests
 
 on:
   push:
     branches: [main, master]
+    paths:
+      - "backend/blogapi/**"
+      - ".github/workflows/tests.yml"
   pull_request:
     branches: [main, master]
+    paths:
+      - "backend/blogapi/**"
 
 jobs:
   laravel-tests:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./backend/blogapi
 
     steps:
       - name: Checkout code
