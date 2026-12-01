@@ -9,7 +9,7 @@ on:
   pull_request:
     branches: [main, master]
     paths:
-      - "blogapi/**"
+      - "backend/blogapi/**"
 
 jobs:
   laravel-tests:
