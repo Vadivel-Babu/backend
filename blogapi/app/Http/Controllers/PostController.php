@@ -17,7 +17,9 @@ class PostController extends Controller
                 $query->where('title', 'like', '%'.$request->search.'%');
             })
             ->when($request->filled('category'), function ($query) use ($request) {
-                $query->where('category_id', $request->category);
+                $query->whereHas('category', function ($q) use ($request) {
+                    $q->where('category', $request->category);
+                });
             })
             ->latest()
             ->paginate());
@@ -26,7 +28,7 @@ class PostController extends Controller
     public function store(Request $request)
     {
         $validate = $request->validate([
-            'title' => 'min:5|required|string',
+            'title' => 'min:2|required|string',
             'content' => 'min:20|required',
             'category_id' => 'required',
             'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
@@ -48,7 +50,7 @@ class PostController extends Controller
 
     public function show(Post $post)
     {
-        $post->load(['user', 'comments', 'category'])->loadCount(['comments', 'likes']);
+        $post->load(['user', 'comments.user', 'category'])->loadCount(['comments', 'likes']);
 
         return new PostResource($post);
     }
@@ -56,9 +58,10 @@ class PostController extends Controller
     public function update(Post $post, Request $request)
     {
         $validate = $request->validate([
-            'title' => 'min:5|required|string',
+            'title' => 'min:2|required|string',
             'content' => 'min:20|required',
-            'category_id' => 'required'
+            'category_id' => 'required',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
         $validate['author_id'] = $request->user()->id;

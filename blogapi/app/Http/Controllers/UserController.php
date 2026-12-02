@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -77,7 +78,7 @@ class UserController extends Controller
         return response()->json([
             'status' => true,
             'message' => 'Login successful',
-            'user' => $user,
+            'user' => new UserResource($user),
             'access_token' => $token,
             'token_type' => 'Bearer'
         ], 200);
@@ -90,6 +91,7 @@ class UserController extends Controller
         // 2. Validate the incoming data
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
+            'email' => 'required',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',  // max 2MB
         ]);
 

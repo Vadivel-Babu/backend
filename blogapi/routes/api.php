@@ -14,7 +14,9 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/setting', [UserController::class, 'updateUserProfile']);
 
-        Route::apiResources(['posts' => PostController::class, 'posts.comments' => CommentController::class]);
+        Route::scopeBindings()->group(function () {
+            Route::apiResources(['posts' => PostController::class, 'posts.comments' => CommentController::class]);
+        });
         Route::post('/like/{post}', [LikeController::class, 'toggle']);
     });
 });
